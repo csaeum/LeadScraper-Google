@@ -1,0 +1,75 @@
+[
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_google_places_section",
+  "dt": "CRM Lead",
+  "fieldname": "custom_google_places_section",
+  "fieldtype": "Section Break",
+  "label": "Google Places",
+  "insert_after": "facebook",
+  "module": "Lead Scraper"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_google_maps_url",
+  "dt": "CRM Lead",
+  "fieldname": "custom_google_maps_url",
+  "fieldtype": "Data",
+  "label": "Google Maps URL",
+  "options": "URL",
+  "insert_after": "custom_google_places_section",
+  "module": "Lead Scraper"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_google_rating",
+  "dt": "CRM Lead",
+  "fieldname": "custom_google_rating",
+  "fieldtype": "Float",
+  "label": "Google Bewertung",
+  "insert_after": "custom_google_maps_url",
+  "module": "Lead Scraper"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_address",
+  "dt": "CRM Lead",
+  "fieldname": "custom_address",
+  "fieldtype": "Small Text",
+  "label": "Adresse",
+  "insert_after": "custom_google_rating",
+  "module": "Lead Scraper"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_city",
+  "dt": "CRM Lead",
+  "fieldname": "custom_city",
+  "fieldtype": "Data",
+  "label": "Stadt",
+  "insert_after": "custom_address",
+  "module": "Lead Scraper"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_country",
+  "dt": "CRM Lead",
+  "fieldname": "custom_country",
+  "fieldtype": "Data",
+  "label": "Land",
+  "insert_after": "custom_city",
+  "module": "Lead Scraper"
+ },
+ {
+  "doctype": "Custom Field",
+  "name": "CRM Lead-custom_google_place_id",
+  "dt": "CRM Lead",
+  "fieldname": "custom_google_place_id",
+  "fieldtype": "Data",
+  "label": "Google Place ID",
+  "insert_after": "custom_country",
+  "read_only": 1,
+  "search_index": 1,
+  "module": "Lead Scraper"
+ }
+]

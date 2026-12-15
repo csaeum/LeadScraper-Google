@@ -1,0 +1,14 @@
+{
+  "name": "Obwalden",
+  "code": "OW",
+  "land": "CH",
+  "staedte": [
+    "Alpnach",
+    "Engelberg",
+    "Giswil",
+    "Kerns",
+    "Lungern",
+    "Sachseln",
+    "Sarnen"
+  ]
+}

@@ -1,0 +1,234 @@
+# ci.yml - LeadScraper-Google - START
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ----------------------------------------------------------------------------
+  # Gate: Lint - Ruff (Konfiguration aus pyproject.toml) und Syntax von YAML/JSON/TOML.
+  # ----------------------------------------------------------------------------
+  lint:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.14
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUFF_VERSION: 0.14.10
+    steps:
+      - name: Checkout (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: Ruff installieren
+        run: |
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore \
+            "ruff==${RUFF_VERSION}"
+
+      - name: Ruff Linter
+        if: ${{ !cancelled() }}
+        run: ruff check .
+
+      - name: Ruff Formatter
+        if: ${{ !cancelled() }}
+        run: ruff format --check .
+
+      - name: Syntax von JSON, TOML und YAML
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys, tomllib
+          fehler = 0
+          for datei in pathlib.Path(".").rglob("*"):
+              if ".git" in datei.parts or not datei.is_file():
+                  continue
+              try:
+                  if datei.suffix == ".json":
+                      json.loads(datei.read_text(encoding="utf-8"))
+                  elif datei.suffix == ".toml":
+                      tomllib.loads(datei.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  print(f"{datei}: {exc}")
+                  fehler = 1
+          sys.exit(fehler)
+          PY
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore "yamllint==1.38.0"
+          yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .forgejo
+
+  # ----------------------------------------------------------------------------
+  # Gate: Tests - reine Python-Tests ohne Frappe und ohne Netzwerk (Verzeichnis tests/).
+  # ----------------------------------------------------------------------------
+  tests:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.14
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTEST_VERSION: 9.0.2
+      REQUESTS_VERSION: 2.34.2
+    steps:
+      - name: Checkout (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: pytest installieren
+        run: |
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore \
+            "pytest==${PYTEST_VERSION}" "requests==${REQUESTS_VERSION}"
+
+      - name: Tests
+        run: pytest
+
+  # ----------------------------------------------------------------------------
+  # Gate: Abhaengigkeiten - bekannte Schwachstellen (pip-audit).
+  # ----------------------------------------------------------------------------
+  abhaengigkeiten:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.14
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_AUDIT_VERSION: 2.10.1
+    steps:
+      - name: Checkout (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: pip-audit installieren
+        run: |
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore \
+            "pip-audit==${PIP_AUDIT_VERSION}"
+
+      - name: Abhaengigkeiten der Frappe-App (pyproject.toml)
+        run: pip-audit --progress-spinner off .
+
+  # The ner-service image is built on Python 3.13 (spaCy has no wheels for 3.14),
+  # so its requirements must be resolved with the same interpreter.
+  abhaengigkeiten-ner:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.13
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_AUDIT_VERSION: 2.10.1
+    steps:
+      - name: Checkout (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: pip-audit installieren
+        run: |
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore \
+            "pip-audit==${PIP_AUDIT_VERSION}"
+
+      - name: Abhaengigkeiten des ner-service
+        run: pip-audit --progress-spinner off -r ner-service/requirements.txt
+
+  # ----------------------------------------------------------------------------
+  # Gate: Sicherheit - Secrets (Gitleaks), Fehlkonfiguration (Trivy) und
+  # Code-Muster (Semgrep). Binaerdateien mit fest eingetragener SHA256-Pruefsumme.
+  # Jeder Scan laeuft, auch wenn ein vorheriger rot war.
+  # ----------------------------------------------------------------------------
+  sicherheit:
+    runs-on: ubuntu-latest
+    # A hanging install must not block the only runner for hours.
+    timeout-minutes: 20
+    container:
+      image: python:3.13
+    defaults:
+      run:
+        shell: bash
+    env:
+      SEMGREP_VERSION: 1.182.0
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      TRIVY_VERSION: 0.76.1
+      TRIVY_SHA256: c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
+    steps:
+      - name: Checkout mit voller Historie (ohne externe Action)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Ohne --depth: Gitleaks soll die komplette Historie pruefen
+          URL="${GITHUB_SERVER_URL/:\/\//://token:${GITHUB_TOKEN}@}"
+          git init -q .
+          git remote add origin "${URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+
+      - name: Werkzeuge installieren
+        run: |
+          # Without fixed dependencies pip can spend many minutes resolving them.
+          pip install --quiet --disable-pip-version-check --root-user-action=ignore \
+            -c .forgejo/semgrep-constraints.txt "semgrep==${SEMGREP_VERSION}"
+          BIN="${RUNNER_TEMP:-/tmp}/bin"
+          mkdir -p "${BIN}"
+          cd "${BIN}"
+          curl -fsSL --connect-timeout 10 --max-time 180 --retry 3 -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          curl -fsSL --connect-timeout 10 --max-time 180 --retry 3 -o trivy.tar.gz \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tar.gz" | sha256sum -c -
+          tar -xzf trivy.tar.gz trivy
+          rm -f ./*.tar.gz
+          echo "${BIN}" >> "${GITHUB_PATH}"
+
+      - name: Secrets in der Git-Historie (Gitleaks)
+        if: ${{ !cancelled() }}
+        run: gitleaks git --redact --no-banner --verbose .
+
+      - name: Fehlkonfiguration (Trivy)
+        if: ${{ !cancelled() }}
+        run: |
+          trivy fs --quiet --scanners misconfig --severity HIGH,CRITICAL \
+            --exit-code 1 --skip-dirs .git .
+
+      - name: Code-Muster (Semgrep)
+        if: ${{ !cancelled() }}
+        run: |
+          semgrep scan --metrics off --error \
+            --config p/python --config p/dockerfile --config p/security-audit .
+# ci.yml - LeadScraper-Google - ENDE

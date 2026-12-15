@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "autoname": "format:JOB-{#####}",
+ "creation": "2026-11-19 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "query",
+  "regions",
+  "searchterm",
+  "variants",
+  "status",
+  "sb_goal",
+  "target_leads",
+  "daily_limit",
+  "cb_goal",
+  "daily_budget",
+  "repeat_weeks",
+  "sb_progress",
+  "leads_created_cycle",
+  "leads_created_total",
+  "cycle_started_at",
+  "cb_progress",
+  "next_repeat_at",
+  "last_run",
+  "last_run_at",
+  "last_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Aktiv",
+   "default": "1",
+   "description": "Nur aktive Aufträge werden täglich vom Scheduler gestartet."
+  },
+  {
+   "fieldname": "query",
+   "fieldtype": "Data",
+   "label": "Suchbegriff",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "regions",
+   "fieldtype": "Data",
+   "label": "Regionen",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Land oder Region wie im Suchdialog, z. B. DE:BY (mehrere mit Komma)."
+  },
+  {
+   "fieldname": "searchterm",
+   "fieldtype": "Data",
+   "label": "Stadt-Filter",
+   "description": "Exakter Stadtname oder Platzhalter, z. B. München oder K*. Leer = alle Städte der Region."
+  },
+  {
+   "fieldname": "variants",
+   "fieldtype": "Small Text",
+   "label": "Suchvarianten",
+   "description": "Optional, eine pro Zeile (z. B. PLZ oder Stadtteil). Jede Variante wird zusätzlich zur normalen Stadtsuche gesucht, damit große Städte mehr als 60 Treffer liefern. Kostet pro Variante und Stadt bis zu 3 Text-Suchen."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nWaiting\nCompleted\nExhausted",
+   "default": "Active",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Active = läuft täglich, Waiting = wartet auf die nächste Wiederholung, Completed = Ziel erreicht, Exhausted = keine neuen Orte mehr."
+  },
+  {
+   "fieldname": "sb_goal",
+   "fieldtype": "Section Break",
+   "label": "Ziel und Grenzen"
+  },
+  {
+   "fieldname": "target_leads",
+   "fieldtype": "Int",
+   "label": "Ziel (neue Leads je Durchlauf)",
+   "default": "0",
+   "description": "0 = kein Ziel, der Auftrag läuft bis die Suche erschöpft ist."
+  },
+  {
+   "fieldname": "daily_limit",
+   "fieldtype": "Int",
+   "label": "Tageslimit (neue Leads pro Tag)",
+   "default": "0",
+   "description": "0 = unbegrenzt."
+  },
+  {
+   "fieldname": "cb_goal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "daily_budget",
+   "fieldtype": "Float",
+   "label": "Tagesbudget (EUR, geschätzt)",
+   "precision": "2",
+   "default": "0",
+   "description": "0 = unbegrenzt. Rechnet mit den Preisen in den Lead Scraper Settings (brutto, ohne Gratis-Kontingent). Die Tageslimits in der Google Cloud Console bleiben die harte Sicherung."
+  },
+  {
+   "fieldname": "repeat_weeks",
+   "fieldtype": "Int",
+   "label": "Wiederholung nach (Wochen)",
+   "default": "0",
+   "description": "0 = keine Wiederholung. Nach Ablauf werden die Städte wieder geöffnet; bekannte Orte kosten dabei keinen Detail-Abruf."
+  },
+  {
+   "fieldname": "sb_progress",
+   "fieldtype": "Section Break",
+   "label": "Stand"
+  },
+  {
+   "fieldname": "leads_created_cycle",
+   "fieldtype": "Int",
+   "label": "Neue Leads in diesem Durchlauf",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leads_created_total",
+   "fieldtype": "Int",
+   "label": "Neue Leads insgesamt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cycle_started_at",
+   "fieldtype": "Date",
+   "label": "Durchlauf gestartet am",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_progress",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_repeat_at",
+   "fieldtype": "Date",
+   "label": "Nächste Wiederholung ab",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Data",
+   "label": "Letzter Lauf",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_at",
+   "fieldtype": "Datetime",
+   "label": "Letzter Lauf am",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_message",
+   "fieldtype": "Small Text",
+   "label": "Letzte Meldung",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-19 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lead Scraper",
+ "name": "Lead Scraper Job",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

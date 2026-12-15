@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "creation": "2026-07-25 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "google_api_key",
+  "sb_search",
+  "language",
+  "max_results_per_city",
+  "delay_between_requests",
+  "sb_quota",
+  "usage_html",
+  "monthly_free_text_search",
+  "monthly_free_details",
+  "usage_warn_percent",
+  "block_at_limit",
+  "cb_prices",
+  "price_text_search_per_1000",
+  "price_details_per_1000"
+ ],
+ "fields": [
+  {
+   "description": "Google Places API Key (wird verschluesselt gespeichert).",
+   "fieldname": "google_api_key",
+   "fieldtype": "Password",
+   "in_list_view": 1,
+   "label": "Google API Key",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_search",
+   "fieldtype": "Section Break",
+   "label": "Sucheinstellungen"
+  },
+  {
+   "default": "de",
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Sprache"
+  },
+  {
+   "default": "100",
+   "fieldname": "max_results_per_city",
+   "fieldtype": "Int",
+   "label": "Max. Ergebnisse pro Stadt"
+  },
+  {
+   "default": "0.5",
+   "fieldname": "delay_between_requests",
+   "fieldtype": "Float",
+   "label": "Verzoegerung zwischen Requests (Sekunden)"
+  },
+  {
+   "fieldname": "sb_quota",
+   "fieldtype": "Section Break",
+   "label": "Google-Kontingent und Kosten"
+  },
+  {
+   "fieldname": "usage_html",
+   "fieldtype": "HTML",
+   "label": "Verbrauch im laufenden Monat"
+  },
+  {
+   "default": "5000",
+   "description": "Gratis-Abrufe pro Monat fuer die Text-Suche (Pro-SKU laut Google-Preisliste, bitte gegen die aktuelle Liste pruefen).",
+   "fieldname": "monthly_free_text_search",
+   "fieldtype": "Int",
+   "label": "Gratis-Kontingent Text-Suche (pro Monat)"
+  },
+  {
+   "default": "1000",
+   "description": "Gratis-Abrufe pro Monat fuer Place Details (Enterprise-SKU laut Google-Preisliste, bitte gegen die aktuelle Liste pruefen).",
+   "fieldname": "monthly_free_details",
+   "fieldtype": "Int",
+   "label": "Gratis-Kontingent Place Details (pro Monat)"
+  },
+  {
+   "default": "80",
+   "description": "Ab diesem Anteil des Gratis-Kontingents erscheint vor dem Start eines Laufs eine Warnung.",
+   "fieldname": "usage_warn_percent",
+   "fieldtype": "Percent",
+   "label": "Warnschwelle (%)"
+  },
+  {
+   "default": "1",
+   "description": "Ist das Gratis-Kontingent einer Aufruf-Art verbraucht, startet kein neuer Lauf mehr (Schutz vor Kosten). Die Zaehlung ist lokal; die Cloud Console bleibt massgeblich.",
+   "fieldname": "block_at_limit",
+   "fieldtype": "Check",
+   "label": "Lauf bei erreichtem Kontingent sperren"
+  },
+  {
+   "fieldname": "cb_prices",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Preis laut Google-Preisliste fuer 1.000 Abrufe ueber dem Gratis-Kontingent. Bei 0 zeigt die Kostenschaetzung immer 0 EUR.",
+   "fieldname": "price_text_search_per_1000",
+   "fieldtype": "Float",
+   "label": "Preis Text-Suche je 1.000 Abrufe (EUR)",
+   "precision": "4"
+  },
+  {
+   "default": "0",
+   "description": "Preis laut Google-Preisliste fuer 1.000 Abrufe ueber dem Gratis-Kontingent. Bei 0 zeigt die Kostenschaetzung immer 0 EUR.",
+   "fieldname": "price_details_per_1000",
+   "fieldtype": "Float",
+   "label": "Preis Place Details je 1.000 Abrufe (EUR)",
+   "precision": "4"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-25 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lead Scraper",
+ "name": "Lead Scraper Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Basel-Stadt",
+  "code": "BS",
+  "land": "CH",
+  "staedte": [
+    "Basel",
+    "Bettingen",
+    "Riehen"
+  ]
+}

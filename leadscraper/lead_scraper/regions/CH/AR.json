@@ -1,0 +1,27 @@
+{
+  "name": "Appenzell Ausserrhoden",
+  "code": "AR",
+  "land": "CH",
+  "staedte": [
+    "Bühler",
+    "Gais",
+    "Grub (AR)",
+    "Heiden",
+    "Herisau",
+    "Hundwil",
+    "Lutzenberg",
+    "Rehetobel",
+    "Reute (AR)",
+    "Schwellbrunn",
+    "Schönengrund",
+    "Speicher",
+    "Stein (AR)",
+    "Teufen (AR)",
+    "Trogen",
+    "Urnäsch",
+    "Wald (AR)",
+    "Waldstatt",
+    "Walzenhausen",
+    "Wolfhalden"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Appenzell Innerrhoden",
+  "code": "AI",
+  "land": "CH",
+  "staedte": [
+    "Appenzell",
+    "Gonten",
+    "Oberegg",
+    "Rüte",
+    "Schlatt-Haslen",
+    "Schwende"
+  ]
+}

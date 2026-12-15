@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "autoname": "format:LSR-{YYYY}-{#####}",
+ "creation": "2026-07-25 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "query",
+  "regions",
+  "searchterm",
+  "limit_entries",
+  "job",
+  "status",
+  "sb_progress",
+  "cities_total",
+  "cities_done",
+  "current_city",
+  "cb_progress",
+  "leads_created",
+  "leads_duplicate",
+  "leads_skipped",
+  "leads_error",
+  "sb_cost",
+  "api_requests_count",
+  "text_search_requests",
+  "details_requests",
+  "places_known_skipped",
+  "estimated_cost",
+  "sb_timing",
+  "started_at",
+  "finished_at",
+  "error_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "query",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Suchbegriff",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "regions",
+   "fieldtype": "Data",
+   "label": "Regionen",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "searchterm",
+   "fieldtype": "Data",
+   "label": "Stadt-Filter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "limit_entries",
+   "fieldtype": "Int",
+   "label": "Max. Einträge angefragt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "job",
+   "fieldtype": "Data",
+   "label": "Suchauftrag",
+   "read_only": 1
+  },
+  {
+   "default": "Queued",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Queued\nRunning\nCompleted\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_progress",
+   "fieldtype": "Section Break",
+   "label": "Fortschritt"
+  },
+  {
+   "fieldname": "cities_total",
+   "fieldtype": "Int",
+   "label": "Staedte gesamt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cities_done",
+   "fieldtype": "Int",
+   "label": "Staedte begonnen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_city",
+   "fieldtype": "Data",
+   "label": "Aktuelle Stadt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_progress",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "leads_created",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Leads angelegt",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "leads_duplicate",
+   "fieldtype": "Int",
+   "label": "Duplikate",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "leads_skipped",
+   "fieldtype": "Int",
+   "label": "Uebersprungen",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "leads_error",
+   "fieldtype": "Int",
+   "label": "Fehler",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_cost",
+   "fieldtype": "Section Break",
+   "label": "Google-Places-API-Nutzung"
+  },
+  {
+   "default": "0",
+   "fieldname": "api_requests_count",
+   "fieldtype": "Int",
+   "label": "API-Requests gesamt (dieser Lauf)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "text_search_requests",
+   "fieldtype": "Int",
+   "label": "davon Text-Suche",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "details_requests",
+   "fieldtype": "Int",
+   "label": "davon Place Details",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Bereits aus frueheren Laeufen bekannte Orte, fuer die kein Place-Details-Abruf noetig war.",
+   "fieldname": "places_known_skipped",
+   "fieldtype": "Int",
+   "label": "Bekannte Orte uebersprungen (ohne Abruf)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Schaetzung auf Basis der Preise je 1.000 Abrufe in Lead Scraper Settings, ohne Abzug des Gratis-Kontingents - keine Live-Google-Cloud-Abrechnung.",
+   "fieldname": "estimated_cost",
+   "fieldtype": "Float",
+   "label": "Geschaetzte Kosten brutto (EUR)",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_timing",
+   "fieldtype": "Section Break",
+   "label": "Zeitpunkte"
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Gestartet",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_at",
+   "fieldtype": "Datetime",
+   "label": "Beendet",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Fehlermeldung",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-25 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lead Scraper",
+ "name": "Lead Scraper Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

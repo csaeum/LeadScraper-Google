@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "autoname": "field:state_key",
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "state_key",
+  "query",
+  "region",
+  "city",
+  "variant",
+  "status",
+  "places_total",
+  "last_run_name",
+  "last_run_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "state_key",
+   "fieldtype": "Data",
+   "label": "Schluessel",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "query",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Suchbegriff",
+   "read_only": 1
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Data",
+   "label": "Region",
+   "read_only": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stadt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variant",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Variante",
+   "read_only": 1
+  },
+  {
+   "default": "Open",
+   "description": "Done: alle von Google gelieferten Treffer sind abgearbeitet, die Stadt wird nicht mehr durchsucht.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Open\nDone"
+  },
+  {
+   "fieldname": "places_total",
+   "fieldtype": "Int",
+   "label": "Treffer bei Google",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_name",
+   "fieldtype": "Data",
+   "label": "Letzter Suchlauf",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_at",
+   "fieldtype": "Datetime",
+   "label": "Letzte Suche",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lead Scraper",
+ "name": "Lead Scraper Search State",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
