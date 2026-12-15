@@ -32,7 +32,7 @@ Leads aus mehreren Testläufen und ein Suchauftrag mit Wiederholung liegen bewus
 Der Stack `frappe-crm-erp` zieht die App über `apps.json` aus diesem Repo. Das Repo hat nach dem Umzug noch keinen Tag.
 
 **Warum:** Neue Historie, der letzte Stand war `v2026-11-3`.
-**Anwenden:** Nach dem Merge der Umzugs-PRs die URL in `apps.json` des Stacks auf GitHub umstellen und den Tag `v2026-12-1` setzen.
+**Anwenden:** Den Tag `v2026-12-1` setzen. Im Stack `apps.json` und den `ner-service`-Build-Kontext in `docker-compose.yml` auf die GitHub-URL umstellen. Das Repo ist auf GitHub öffentlich, damit der Build ohne Token und ohne das interne Forgejo läuft.
 
 ### Versionen der CI-Werkzeuge
 
@@ -50,4 +50,4 @@ Ruff, pytest, pip-audit, Gitleaks, Trivy, Semgrep und das Job-Image sind in `.fo
 - Nach jeder Python-Änderung `docker restart` von `backend`, `websocket`, `queue-short`, `queue-long`, `scheduler`, danach `frontend`.
 - Eine Stadt mit Suchstand `Done` wird nie wieder durchsucht. Soll sie erneut laufen, den Eintrag in `Lead Scraper Search State` auf `Open` setzen.
 - Die Monatszählung ist lokal (nur Läufe dieser App); maßgeblich bleibt die Cloud Console. Das Tagesbudget der Suchaufträge rechnet brutto und greift nur mit gepflegten Preisen in den Settings.
-- Das Repo bleibt auf GitHub **privat**, solange es nicht ausdrücklich veröffentlicht wird.
+- Das Repo ist auf GitHub **öffentlich** (Entscheidung 2026-12-15), weil der Stack-Build es ohne Token von dort lädt. Keine Secrets committen.
