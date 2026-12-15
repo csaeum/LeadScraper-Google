@@ -30,6 +30,10 @@ bench --site crm.localdomain leadscraper-import --input /pfad/leads.json --query
 
 ---
 
+## CI/CD
+
+Die Pipeline (`.forgejo/workflows/ci.yml`) läuft self-hosted auf Forgejo, ohne externe Actions: `lint` (Ruff), `tests` (pytest), `abhaengigkeiten` (pip-audit) und `sicherheit` (Gitleaks, Trivy, Semgrep). Bei einem Release-Tag `vJJJJ-MM-X` läuft zusätzlich die Prüfung auf GitHub (CodeQL). Details siehe `CICD-Actions.md`.
+
 ## Contributing
 
 Dieses App-Repo nutzt `pre-commit` für Formatierung/Linting:
