@@ -39,11 +39,10 @@ beim Scraping, liegt im `sites`-Volume von `frappe-crm-erp`.
 
 1. In `frappe-crm-erp/apps.json` sicherstellen, dass ein Eintrag für dieses Repo existiert:
    ```json
-   { "url": "http://forgejo.localdomain/Frappe-Projekte/LeadScraper-Google.git", "branch": "main" }
+   { "url": "https://github.com/csaeum/LeadScraper-Google.git", "branch": "main" }
    ```
-   (Live-Server: ggf. eine andere erreichbare Git-URL/einen Zugriffs-Token verwenden, falls
-   der Forgejo dort nicht öffentlich per HTTP-Git erreichbar ist — siehe Hinweis in
-   `frappe-crm-erp/README.md` Abschnitt 2.)
+   (Das Repo ist auf GitHub öffentlich, der Build braucht keinen Zugriffs-Token. Der interne
+   Forgejo wird nicht verwendet, damit der Build auch ohne ihn funktioniert.)
 2. Im `frappe-crm-erp`-Verzeichnis: `./build.sh` (baut das Image neu, `CACHE_BUST` sorgt
    automatisch dafür, dass wirklich neu geklont wird — ca. 20–40 Minuten).
 3. Stack neu starten: `docker compose up -d --force-recreate backend websocket queue-short
@@ -401,7 +400,6 @@ korrekt eingehalten. Kollisionsfall `SH` (Schleswig-Holstein vs. Schaffhausen) g
 ## 9. Architektur & Entscheidungshistorie
 
 Vollständige Architektur-Entscheidungen, Feld-Mapping-Herleitung und Verlauf:
-`Projekt.md` in diesem Repo sowie Issue
-[`Frappe-Projekte/LeadScraper-Google#1`](http://forgejo.localdomain/Frappe-Projekte/LeadScraper-Google/issues/1).
+`Projekt.md` in diesem Repo.
 
 <!-- docs/install.md - LeadScraper-Google - ENDE -->
